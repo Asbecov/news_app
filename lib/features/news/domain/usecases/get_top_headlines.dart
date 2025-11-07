@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
-import '../../../../core/error/failures.dart';
-import '../../../../core/usecases/usecase.dart';
-import '../entities/article.dart';
-import '../repositories/news_repository.dart';
+import 'package:news_app/common/error/failures.dart';
+import 'package:news_app/common/usecases/usecase.dart';
+import 'package:news_app/features/news/domain/models/article.dart';
+import 'package:news_app/features/news/domain/repositories/news_repository.dart';
 
 class GetTopHeadlines implements UseCase<List<Article>, TopHeadlinesParams> {
   final NewsRepository repository;
@@ -10,19 +10,15 @@ class GetTopHeadlines implements UseCase<List<Article>, TopHeadlinesParams> {
   GetTopHeadlines(this.repository);
 
   @override
-  Future<Either<Failure, List<Article>>> call(TopHeadlinesParams params) async {
-    return await repository.getTopHeadlines(
-      country: params.country,
-      category: params.category,
-      query: params.query,
-    );
+  Future<Either<Failure, List<Article>>> call(TopHeadlinesParams params) {
+    // TODO: implement call
+    throw UnimplementedError();
   }
 }
 
 class TopHeadlinesParams {
-  final String? country;
   final String? category;
   final String? query;
 
-  TopHeadlinesParams({this.country = 'us', this.category, this.query});
+  TopHeadlinesParams({this.category, this.query});
 }

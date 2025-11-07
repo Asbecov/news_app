@@ -5,7 +5,4 @@ abstract class Source extends Equatable {
   final String name;
 
   const Source({this.id, required this.name});
-
-  @override
-  List<Object?> get props => [id, name];
 }

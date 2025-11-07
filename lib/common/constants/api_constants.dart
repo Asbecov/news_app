@@ -1,8 +1,7 @@
-const String baseUrl = 'https://newsapi.org/v2';
-final String apiKey = String.fromEnvironment("API_KEY");
+const String baseUrl = 'https://newsapi.org/v2/';
+const String apiKey = String.fromEnvironment("API_KEY");
 
-const int pageCount = 20;
-const String topHeadlines = '/top-headlines';
+const int pageSize = 20;
 
 enum Category {
   health,
