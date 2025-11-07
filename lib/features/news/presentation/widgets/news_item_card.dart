@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:news_app/features/news/domain/models/article.dart';
@@ -31,22 +32,22 @@ class NewsItemCard extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 1.0,
-              child: ClipRRect(
-                borderRadius: BorderRadius.horizontal(
-                  left: Radius.circular(16),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.grey[300],
+                  borderRadius: BorderRadius.horizontal(
+                    left: Radius.circular(16),
+                  ),
                 ),
+                clipBehavior: Clip.antiAlias,
                 child:
                     article.urlToImage != null && article.urlToImage!.isNotEmpty
-                    ? Image.network(
-                        article.urlToImage!,
+                    ? CachedNetworkImage(
+                        imageUrl: article.urlToImage!,
                         fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return _buildPlaceholder();
-                        },
-                        loadingBuilder: (context, child, loadingProgress) {
-                          if (loadingProgress == null) return child;
-                          return _buildPlaceholder();
-                        },
+                        errorWidget: (context, url, error) =>
+                            _buildPlaceholder(),
+                        placeholder: (context, url) => _buildPlaceholder(),
                       )
                     : _buildPlaceholder(),
               ),
@@ -59,12 +60,15 @@ class NewsItemCard extends StatelessWidget {
                   right: 8.0,
                 ),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           article.title,
+                          textAlign: TextAlign.start,
                           style: const TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.w700,
@@ -76,6 +80,8 @@ class NewsItemCard extends StatelessWidget {
                             article.description!.isNotEmpty)
                           Text(
                             article.description!,
+                            textAlign: TextAlign.start,
+
                             style: TextStyle(
                               fontSize: 19,
                               fontWeight: FontWeight.w400,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:news_app/common/icons/news__icons_icons.dart';
 
 class ScaffoldWithNavBar extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
@@ -32,14 +33,15 @@ class ScaffoldWithNavBar extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   _NavBarItem(
-                    icon: Icons.newspaper_outlined,
-                    selectedIcon: Icons.newspaper,
+                    icon: NewsIcons.news,
+                    selectedIcon: NewsIcons.news,
                     isSelected: navigationShell.currentIndex == 0,
                     onTap: () => navigationShell.goBranch(0),
                   ),
                   _NavBarItem(
-                    icon: Icons.favorite_outline,
-                    selectedIcon: Icons.favorite,
+                    icon: NewsIcons.favourites,
+                    selectedIcon: NewsIcons.favourites,
+                    size: 28 * 1.3,
                     isSelected: navigationShell.currentIndex == 1,
                     onTap: () => navigationShell.goBranch(1),
                   ),
@@ -58,12 +60,14 @@ class _NavBarItem extends StatelessWidget {
   final IconData selectedIcon;
   final bool isSelected;
   final VoidCallback onTap;
+  final double? size;
 
   const _NavBarItem({
     required this.icon,
     required this.selectedIcon,
     required this.isSelected,
     required this.onTap,
+    this.size,
   });
 
   @override
@@ -76,12 +80,19 @@ class _NavBarItem extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(16),
-          child: Icon(
-            isSelected ? selectedIcon : icon,
-            color: isSelected
-                ? colorScheme.onPrimaryContainer
-                : colorScheme.onSurfaceVariant,
-            size: 28,
+          child: Align(
+            alignment: Alignment.topCenter,
+
+            child: Padding(
+              padding: const EdgeInsets.only(top: 28),
+              child: Icon(
+                isSelected ? selectedIcon : icon,
+                color: isSelected
+                    ? const Color(0xFF2F78FF)
+                    : colorScheme.onSurfaceVariant,
+                size: size ?? 28,
+              ),
+            ),
           ),
         ),
       ),

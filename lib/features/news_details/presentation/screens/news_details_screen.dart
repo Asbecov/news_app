@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -45,12 +46,14 @@ class NewsDetailsScreen extends StatelessWidget {
     ),
     body: SingleChildScrollView(
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8.0,
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               article.title,
+              textAlign: TextAlign.start,
               style: TextStyle(
                 fontSize: 33,
                 color: Colors.black,
@@ -58,12 +61,12 @@ class NewsDetailsScreen extends StatelessWidget {
               ),
             ),
           ),
-
           if (article.description != null && article.description!.isNotEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
                 article.description!,
+                textAlign: TextAlign.start,
                 style: TextStyle(
                   fontSize: 27,
                   color: Colors.black,
@@ -95,45 +98,35 @@ class NewsDetailsScreen extends StatelessWidget {
               ],
             ),
           ),
-          if (article.urlToImage != null && article.urlToImage!.isNotEmpty)
-            Container(
-              height: 265,
-              decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(27),
-              ),
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              clipBehavior: Clip.antiAlias,
-              child: Image.network(
-                article.urlToImage!,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return _buildPlaceholder();
-                },
-                loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress == null) return child;
-                  return _buildPlaceholder();
-                },
-              ),
-            )
-          else
-            Container(
-              height: 265,
-              decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(27),
-              ),
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              clipBehavior: Clip.antiAlias,
 
-              child: _buildPlaceholder(),
+          AspectRatio(
+            aspectRatio: 1.24,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.grey[300],
+                borderRadius: BorderRadius.circular(27),
+              ),
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              clipBehavior: Clip.antiAlias,
+              child:
+                  article.urlToImage != null && article.urlToImage!.isNotEmpty
+                  ? CachedNetworkImage(
+                      imageUrl: article.urlToImage!,
+                      fit: BoxFit.cover,
+                      errorWidget: (context, url, error) => _buildPlaceholder(),
+                      placeholder: (context, url) => _buildPlaceholder(),
+                    )
+                  : _buildPlaceholder(),
             ),
+          ),
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               article.content ??
                   article.description ??
                   'Полное содержание статьи недоступно.',
+              textAlign: TextAlign.start,
               style: const TextStyle(
                 fontSize: 26,
                 color: Colors.black,

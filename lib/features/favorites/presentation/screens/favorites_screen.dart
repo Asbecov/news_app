@@ -5,7 +5,7 @@ import 'package:news_app/common/constants/routing_constants.dart';
 import 'package:news_app/features/favorites/presentation/bloc/favorites_bloc.dart';
 import 'package:news_app/features/favorites/presentation/bloc/favorites_event.dart';
 import 'package:news_app/features/favorites/presentation/bloc/favorites_state.dart';
-import 'package:news_app/features/news/presentation/widgets/news_item_card.dart';
+import 'package:news_app/features/favorites/presentation/widgets/favorites_item_card.dart';
 
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
@@ -24,7 +24,6 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -84,56 +83,20 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             ),
           ),
           FavoritesStatus.loaded => ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: state.favorites.length,
             itemBuilder: (context, index) {
               final article = state.favorites[index];
-              return Dismissible(
-                key: Key(article.url),
-                direction: DismissDirection.endToStart,
-                background: Container(
-                  alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.only(right: 20),
-                  color: Colors.red,
-                  child: const Icon(
-                    Icons.delete,
-                    color: Colors.white,
-                    size: 32,
-                  ),
-                ),
-                onDismissed: (direction) {
+              return FavoritesItemCard(
+                article: article,
+                onTap: () {
+                  context.pushNamed(detailsName, extra: article);
+                },
+                onFavoriteToggle: () {
                   context.read<FavoritesBloc>().add(
-                    RemoveFavoriteEvent(article.url),
-                  );
-
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: const Text('Удалено из избранного'),
-                      action: SnackBarAction(
-                        label: 'Отменить',
-                        onPressed: () {
-                          context.read<FavoritesBloc>().add(
-                            AddFavoriteEvent(article),
-                          );
-                        },
-                      ),
-                    ),
+                    ToggleFavoriteEvent(article),
                   );
                 },
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: NewsItemCard(
-                        article: article,
-                        onTap: () {
-                          context.pushNamed(detailsName, extra: article);
-                        },
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Icon(Icons.star, color: Colors.amber[700], size: 28),
-                  ],
-                ),
               );
             },
           ),

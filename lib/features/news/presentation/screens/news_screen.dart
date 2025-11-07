@@ -117,9 +117,11 @@ class _NewsScreenState extends State<NewsScreen> {
                     children: Category.values
                         .map(
                           (Category category) => CategoryChip(
+                            key: ValueKey(category),
                             label: category.name.capitalize(),
                             isSelected: selectedCategory == category,
-                            onTap: () => _onCategorySelected(category),
+                            onTap: (Category category) =>
+                                _onCategorySelected(category),
                           ),
                         )
                         .toList(),
