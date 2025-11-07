@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:news_app/features/news/data/entities/article_entity.dart';
 
-part 'api_response.g.dart';
+part 'generated/api_response.g.dart';
 
 @JsonSerializable()
 class ApiResponse {

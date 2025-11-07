@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:news_app/features/news/domain/models/source.dart';
 
-part 'source_entity.g.dart';
+part 'generated/source_entity.g.dart';
 
 @JsonSerializable()
 class SourceEntity implements Source {

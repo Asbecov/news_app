@@ -2,7 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'package:news_app/features/news/data/entities/source_entity.dart';
 import 'package:news_app/features/news/domain/models/article.dart';
 
-part "article_entity.g.dart";
+part "generated/article_entity.g.dart";
 
 @JsonSerializable()
 class ArticleEntity implements Article {

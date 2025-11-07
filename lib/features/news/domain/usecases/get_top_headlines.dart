@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:news_app/common/constants/api_constants.dart';
 import 'package:news_app/common/error/failures.dart';
 import 'package:news_app/common/usecases/usecase.dart';
 import 'package:news_app/features/news/domain/models/article.dart';
@@ -10,15 +11,18 @@ class GetTopHeadlines implements UseCase<List<Article>, TopHeadlinesParams> {
   GetTopHeadlines(this.repository);
 
   @override
-  Future<Either<Failure, List<Article>>> call(TopHeadlinesParams params) {
-    // TODO: implement call
-    throw UnimplementedError();
-  }
+  Future<Either<Failure, List<Article>>> call(TopHeadlinesParams params) =>
+      repository.getTopHeadlines(
+        page: params.page,
+        category: params.category,
+        query: params.query,
+      );
 }
 
 class TopHeadlinesParams {
-  final String? category;
+  final int page;
+  final Category category;
   final String? query;
 
-  TopHeadlinesParams({this.category, this.query});
+  TopHeadlinesParams({this.page = 1, required this.category, this.query});
 }

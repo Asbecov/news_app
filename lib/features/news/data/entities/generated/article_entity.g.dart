@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'article_entity.dart';
+part of '../article_entity.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator

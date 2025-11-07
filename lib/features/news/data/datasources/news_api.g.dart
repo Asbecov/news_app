@@ -24,7 +24,7 @@ class _NewsApi implements NewsApi {
   @override
   Future<ApiResponse> getTopHeadlines(
     String? query,
-    String? category,
+    String category,
     int? page, {
     String apiKey = apiKey,
     int pageSize = pageSize,
@@ -44,7 +44,7 @@ class _NewsApi implements NewsApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'topHeadlines',
+            'top-headlines',
             queryParameters: queryParameters,
             data: _data,
           )
