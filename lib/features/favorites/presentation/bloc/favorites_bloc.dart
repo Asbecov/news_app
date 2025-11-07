@@ -54,7 +54,6 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
       (failure) async =>
           emit(state.copyWith(status: FavoritesStatus.error, failure: failure)),
       (_) async {
-        // Перезагружаем список избранного
         add(const LoadFavorites());
       },
     );
@@ -70,7 +69,6 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
       (failure) async =>
           emit(state.copyWith(status: FavoritesStatus.error, failure: failure)),
       (_) async {
-        // Перезагружаем список избранного
         add(const LoadFavorites());
       },
     );
@@ -95,7 +93,6 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
     );
   }
 
-  // Helper method to check if article is favorite
   bool isArticleFavorite(String articleUrl) {
     return state.favorites.any((article) => article.url == articleUrl);
   }
